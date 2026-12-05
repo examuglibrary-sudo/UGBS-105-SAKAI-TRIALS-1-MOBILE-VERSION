@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UGBS 105 1 S1-2627 > Tests & Quizzes</title>
+    <style>
+        /* --- Base Reset & Typography --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #d1d1d1;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- Top Header --- */
+        .top-header {
+            background-color: #133a6e;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            height: 55px;
+            font-size: 14px;
+            border-bottom: 1px solid #000;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        
+        .menu-icon { 
+            font-size: 24px; 
+            cursor: pointer; 
+            color: white;
+            display: block; 
+        }
+        
+        .logo-text { font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .logo-text span { font-size: 15px; color: #fff; white-space: nowrap; }
+        
+        .breadcrumb { color: #b0c4de; font-size: 14px; display: none; }
+        
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .header-icon { font-size: 18px; cursor: pointer; color: #d1d1d1; display: none; }
+        .profile-pic {
+            width: 30px; height: 30px; border-radius: 50%; background-color: #888;
+            background-image: url('https://i.pravatar.cc/150?img=11'); background-size: cover;
+        }
+
+        /* --- Main Layout --- */
+        .main-container { display: flex; flex: 1; overflow: hidden; position: relative; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 280px; 
+            background-color: #222; 
+            border-right: 1px solid #333;
+            display: flex; 
+            flex-direction: column; 
+            overflow-y: auto; 
+            flex-shrink: 0;
+            
+            position: absolute;
+            top: 0;
+            left: -280px; 
+            height: 100%;
+            z-index: 50;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.open { left: 0; }
+
+        .site-section { padding: 15px; border-bottom: 1px solid #333; }
+        .site-title {
+            font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 10px;
+            display: flex; justify-content: space-between;
+        }
+        .nav-list { list-style: none; }
+        .nav-item {
+            padding: 12px 15px; font-size: 14px; color: #bbb; cursor: pointer;
+            display: flex; align-items: center; gap: 10px; border-left: 3px solid transparent; transition: 0.2s;
+        }
+        .nav-item:hover { background-color: #2a2a2a; color: #fff; }
+        .nav-item.active { background-color: #1e4b8a; color: #fff; border-left: 3px solid #3b82f6; }
+
+        /* --- Content Area --- */
+        .content-area {
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            background-color: #1e1e1e;
+            padding: 15px; 
+            /* Large padding to ensure content scrolls well above action bar */
+            padding-bottom: 150px; 
+            overflow-y: auto; 
+            position: relative;
+            width: 100%;
+        }
+
+        /* --- Login Screen --- */
+        .login-screen {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100%; width: 100%;
+        }
+        .login-box {
+            background-color: #2a2a2a; padding: 25px; border-radius: 8px;
+            border: 1px solid #444; width: 100%; max-width: 400px; text-align: center;
+        }
+        .login-box h2 { color: #fff; margin-bottom: 20px; font-size: 20px; }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-size: 14px; color: #bbb; }
+        .input-group input {
+            width: 100%; padding: 12px; border-radius: 4px; border: 1px solid #555;
+            background-color: #1e1e1e; color: #fff; outline: none; font-size: 16px;
+        }
+        .input-group input:focus { border-color: #3b82f6; }
+        .login-btn {
+            width: 100%; padding: 12px; background-color: #1e4b8a; color: white;
+            border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 10px;
+        }
+        .login-btn:hover { background-color: #245aa8; }
+        
+        .preview-btn {
+            width: 100%; padding: 12px; background-color: transparent; color: #3b82f6;
+            border: 1px solid #3b82f6; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 15px;
+        }
+        .preview-btn:hover { background-color: rgba(59, 130, 246, 0.1); }
+
+        /* --- Instructions Screen --- */
+        .instructions-screen { display: flex; flex-direction: column; align-items: center; width: 100%; padding-top: 10px;}
+        .instructions-box {
+            background-color: #2a2a2a; padding: 20px; border-radius: 8px;
+            border: 1px solid #444; width: 100%; max-width: 700px;
+        }
+        .instructions-box h2 { color: #fff; margin-bottom: 15px; border-bottom: 1px solid #444; padding-bottom: 10px; font-size: 18px; }
+        .instructions-box p { margin-bottom: 12px; line-height: 1.5; color: #ccc; font-size: 14px; }
+        .checkbox-container { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; cursor: pointer; }
+        .checkbox-container input { width: 20px; height: 20px; cursor: pointer; margin-top: 2px; flex-shrink: 0;}
+        .checkbox-container span { font-size: 14px; line-height: 1.4; }
+        .start-btn {
+            padding: 12px 20px; background-color: #1e4b8a; color: white;
+            border: none; border-radius: 4px; font-size: 16px; cursor: pointer; width: 100%;
+        }
+        .start-btn:disabled { background-color: #555; cursor: not-allowed; }
+
+        /* --- Question Interface --- */
+        .question-meta { font-size: 14px; color: #aaa; margin-bottom: 10px; }
+        .points-info { font-size: 13px; color: #aaa; margin-bottom: 15px; }
+        
+        /* Timer Section */
+        .timer-container {
+            background-color: #1b4980; border-radius: 6px; padding: 12px;
+            margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px;
+            border: 1px solid #2a5a9a; width: 100%; max-width: 800px;
+        }
+        .timer-header { text-align: center; font-weight: bold; font-size: 13px; color: #fff; }
+        .timer-bar-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .time-display {
+            background-color: #3e4f63; color: #fff; font-family: monospace;
+            padding: 6px 10px; border-radius: 4px; font-size: 15px; font-weight: bold; flex-shrink: 0;
+        }
+        .progress-bar-bg { flex: 1; height: 20px; background-color: #555; border-radius: 2px; overflow: hidden; display: flex; min-width: 100px;}
+        .progress-bar-fill { height: 100%; background-color: #2e8b57; width: 100%; transition: width 1s linear; }
+        .toggle-timer { text-align: center; font-size: 12px; color: #ccc; cursor: pointer; }
+
+        /* Options */
+        .question-text { font-size: 16px; line-height: 1.5; color: #e0e0e0; margin-bottom: 20px; max-width: 800px; }
+        .options-list { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 800px; }
+        .option-item { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px; border-radius: 4px; background: #252525; border: 1px solid #333;}
+        .option-item:hover { background-color: #2a2a2a; }
+        .option-radio {
+            appearance: none; -webkit-appearance: none; width: 22px; height: 22px;
+            border: 2px solid #888; border-radius: 50%; margin-top: 0px;
+            cursor: pointer; position: relative; flex-shrink: 0;
+        }
+        .option-radio:checked { border-color: #3b82f6; }
+        .option-radio:checked::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); width: 10px; height: 10px;
+            background-color: #3b82f6; border-radius: 50%;
+        }
+        .option-label { font-size: 15px; line-height: 1.4; color: #ddd; cursor: pointer; }
+        .reset-selection { margin-top: 20px; font-size: 14px; color: #3b82f6; text-decoration: underline; cursor: pointer; display: inline-block; }
+
+        /* Bottom Action Bar */
+        .action-bar {
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            right: 0; 
+            background-color: #1e1e1e;
+            /* Adjusted padding to push buttons up away from system nav */
+            padding: 10px 15px 50px 15px; 
+            display: flex; 
+            gap: 8px; 
+            border-top: 1px solid #333; 
+            z-index: 10;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .btn { 
+            padding: 10px 12px; border: none; border-radius: 4px; font-size: 13px; 
+            cursor: pointer; font-weight: 500; color: #fff; transition: background 0.2s; 
+            text-decoration: none; display: inline-block; text-align: center;
+            flex: 1; 
+            min-width: 70px;
+        }
+        .btn-secondary { background-color: #3e4f63; }
+        .btn-secondary:hover { background-color: #4a5c72; }
+        .btn-primary { background-color: #133a6e; }
+        .btn-primary:hover { background-color: #1a4a8a; }
+        .btn-submit { background-color: #1e4b8a; }
+        .btn-submit:hover { background-color: #245aa8; }
+        .btn-whatsapp { background-color: #25D366; color: #fff; }
+        .btn-whatsapp:hover { background-color: #128C7E; }
+        .hidden { display: none !important; }
+
+        /* Floating Action Button */
+        .fab {
+            position: absolute; bottom: 120px; right: 15px; width: 40px; height: 40px;
+            background-color: #e0e0e0; border-radius: 50%; display: flex; justify-content: center;
+            align-items: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5); color: #333; font-size: 18px;
+            z-index: 20;
+        }
+
+        /* --- Submission Warning Screen --- */
+        .warning-screen { display: flex; flex-direction: column; padding-top: 10px; width: 100%;}
+        .warning-header { font-size: 20px; color: #fff; margin-bottom: 15px; }
+        .warning-box {
+            background-color: #3b2e00; border-left: 4px solid #f5c211; padding: 15px;
+            border-radius: 4px; color: #f5c211; margin-bottom: 20px; max-width: 800px;
+            font-size: 14px;
+        }
+        .warning-box p { line-height: 1.5; }
+        .warning-info { margin-bottom: 20px; max-width: 800px; width: 100%;}
+        .warning-info-row { display: flex; flex-direction: column; padding: 10px 0; border-bottom: 1px solid #333; }
+        .warning-info-label { color: #aaa; font-size: 13px; margin-bottom: 3px;}
+        .warning-info-value { color: #fff; font-size: 15px;}
+
+        /* --- Submission Receipt Screen --- */
+        .receipt-screen { display: flex; flex-direction: column; padding-top: 10px; width: 100%;}
+        .receipt-header { font-size: 20px; color: #fff; margin-bottom: 20px; }
+        .receipt-table { width: 100%; max-width: 800px; border-collapse: collapse; margin-bottom: 20px; }
+        .receipt-table td { padding: 10px 5px; border-bottom: 1px solid #333; font-size: 14px;}
+        .receipt-table td:first-child { color: #aaa; width: 45%; }
+        .receipt-table td:last-child { color: #fff; word-break: break-all;}
+        .receipt-footer { color: #aaa; font-size: 13px; max-width: 800px; line-height: 1.5; margin-bottom: 20px;}
+
+        /* --- Review / Gradebook Screen --- */
+        .review-screen { display: flex; flex-direction: column; padding-top: 10px; max-width: 900px; width: 100%;}
+        .review-header { font-size: 22px; color: #fff; margin-bottom: 5px; }
+        .review-subheader { color: #aaa; margin-bottom: 20px; font-size: 14px;}
+        .review-score-box {
+            background-color: #2a2a2a; border: 1px solid #444; padding: 15px;
+            border-radius: 8px; text-align: center; margin-bottom: 25px;
+        }
+        .review-score-value { font-size: 36px; font-weight: bold; color: #4caf50; }
+        
+        .review-item {
+            background-color: #252525; border: 1px solid #333; padding: 15px;
+            border-radius: 6px; margin-bottom: 15px;
+        }
+        .review-q-text { font-size: 15px; color: #fff; margin-bottom: 12px; font-weight: 600; line-height: 1.4;}
+        .review-ans-row { margin-bottom: 8px; font-size: 14px; display: flex; flex-direction: column;}
+        .review-label { color: #aaa; margin-bottom: 2px;}
+        .review-val-correct { color: #4caf50; font-weight: bold; }
+        .review-val-incorrect { color: #f44336; font-weight: bold; }
+        .review-reason { 
+            margin-top: 12px; padding-top: 12px; border-top: 1px dashed #444;
+            color: #f5c211; font-size: 13px; font-style: italic; line-height: 1.4;
+        }
+
+        /* --- Update Channel Banner --- */
+        .update-banner {
+            background-color: #1e4b8a; color: white; padding: 15px; border-radius: 6px;
+            display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px;
+            max-width: 800px;
+        }
+        .update-banner-text { font-size: 14px; line-height: 1.5; }
+
+        /* --- Desktop Media Query --- */
+        @media (min-width: 768px) {
+            .breadcrumb { display: block; }
+            .header-icon { display: block; }
+            .menu-icon { display: none; }
+            
+            .sidebar {
+                position: relative;
+                left: 0;
+            }
+            
+            .content-area { padding: 20px; padding-bottom: 100px; }
+            
+            .login-box { padding: 40px; }
+            .login-box h2 { font-size: 24px; }
+            .instructions-box { padding: 30px; }
+            .instructions-box h2 { font-size: 22px; }
+            .start-btn { width: auto; }
+            
+            .warning-info-row { flex-direction: row; }
+            .warning-info-label { width: 200px; margin-bottom: 0;}
+            
+            .receipt-table td { padding: 12px 15px; font-size: 15px;}
+            .receipt-table td:first-child { width: 250px; }
+            
+            .review-ans-row { flex-direction: row; }
+            .review-label { width: 130px; display: inline-block;}
+            
+            .action-bar { padding: 15px 20px; justify-content: flex-start;}
+            .fab { bottom: 80px; right: 30px; width: 45px; height: 45px; font-size: 20px;}
+            
+            .btn { padding: 10px 20px; font-size: 14px; flex: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+            <div class="logo-text">
+                <span>UNIVERSITY OF GHANA</span>
+            </div>
+            <div class="breadcrumb">UGBS 105 1 S1-2627 > Tests & Quizzes</div>
+        </div>
+        <div class="header-right">
+            <div class="header-icon">❓</div>
+            <div class="header-icon">▦</div>
+            <div class="header-icon">📅</div>
+            <div class="header-icon">🔔</div>
+            <div class="profile-pic"></div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="site-section">
+                <div class="site-title">
+                    <span>UGBS 105 1 S1-2627</span>
+                    <span>📌</span>
+                </div>
+                <ul class="nav-list">
+                    <li class="nav-item">📋 Overview</li>
+                    <li class="nav-item">📄 Syllabus</li>
+                    <li class="nav-item">📖 Lessons</li>
+                    <li class="nav-item">📅 Calendar</li>
+                    <li class="nav-item">📢 Announcements</li>
+                    <li class="nav-item">📁 Resources</li>
+                    <li class="nav-item">💬 Discussions</li>
+                    <li class="nav-item">📝 Assignments</li>
+                    <li class="nav-item active">☑️ Tests & Quizzes</li>
+                    <li class="nav-item" id="nav-gradebook">📊 Gradebook</li>
+                </ul>
+            </div>
+            
+            <div class="site-section" style="border-bottom: none; margin-top: auto;">
+                <div class="nav-item">▦ View all my sites</div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area" id="main-content">
+            <!-- Content will be injected via JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        // --- State Variables ---
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let isSubmitted = false;
+        let studentName = "";
+        let studentId = "";
+        let confirmationNumber = "";
+        let studentScore = 0;
+        
+        // Timer Variables (1 hour = 3600 seconds)
+        const totalTime = 60 * 60; 
+        let timeRemaining = totalTime;
+        let timerInterval;
+
+        // --- DOM Elements ---
+        const mainContent = document.getElementById('main-content');
+        const sidebar = document.getElementById('sidebar');
+
+        // --- Sidebar Toggle for Mobile ---
+        window.toggleSidebar = function() {
+            sidebar.classList.toggle('open');
+        };
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const isClickInsideSidebar = sidebar.contains(event.target);
+            const isClickOnMenuBtn = event.target.closest('.menu-icon');
+            
+            if (!isClickInsideSidebar && !isClickOnMenuBtn && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // --- Real Quiz Data with Reasons ---
+        const questions = [
+            {
+                text: "Which of the local councils has the least population?",
+                options: ["Area", "Town", "Zonal", "Urban", "None of the above"],
+                correct: 2,
+                reason: "According to Page 194 of the Lecturer's recommended textbook, the Zonal council has the least population."
+            },
+            {
+                text: "______ is the probability that certain commands will be obeyed by a specific people.",
+                options: ["Denomination", "Norms", "Regulations", "Domination", "Institutions"],
+                correct: 3,
+                reason: "According to Page 121 of the Lecturer's recommended textbook, Domination is the probability that certain commands will be obeyed."
+            },
+            {
+                text: "Which of the following is the action part of Ghanaian Public Administration System?",
+                options: ["The Electoral Commission", "The Legislature", "The Executive", "The Civil Service", "None of the above"],
+                correct: 2,
+                reason: "According to Page 5 of the Lecturer's recommended textbook, The Executive is the action part."
+            },
+            {
+                text: "Which of the following is NOT true about civil societies?",
+                options: ["A population organized in associations voluntarily", "It is marked off from the state", "It is the action part of government", "It is an interest-based group", "It is owned by all the members"],
+                correct: 2,
+                reason: "According to Page 33 of the Lecturer's recommended textbook, civil society is NOT the action part of government."
+            },
+            {
+                text: "Which of the following is not a similarity between public and private administration?",
+                options: ["Hiring of people", "Establishment of goals", "Security of tenure", "Set up by people", "Policy implementation"],
+                correct: 2,
+                reason: "According to Page 12 of the Lecturer's recommended textbook, Security of tenure is a difference, not a similarity."
+            },
+            {
+                text: "A system of administration where official positions are assigned based on technical competence is referred to as:",
+                options: ["Technocracy", "Democracy", "Bureaucracy", "Public administration", "Public service"],
+                correct: 2,
+                reason: "According to Page 125 of the Lecturer's recommended textbook, this defines Bureaucracy."
+            },
+            {
+                text: "Which of the following is not part of Ghana's Civil Services?",
+                options: ["Accra Metropolitan Assembly", "Ghana Chamber of Commerce", "Ghana Education Service", "Ghana Health Service", "Ghana Broadcasting Corporation"],
+                correct: 1,
+                reason: "The Ghana Chamber of Commerce is a private sector association, not a civil service."
+            },
+            {
+                text: "Which meeting is held once every four years in local government administration in Ghana?",
+                options: ["Special meeting", "Inaugural meeting", "Emergency meeting", "Ordinary meeting", "None of the above"],
+                correct: 1,
+                reason: "According to Page 202 of the Lecturer's recommended textbook, the Inaugural meeting is held once every four years."
+            },
+            {
+                text: "All the following are present in a true presidential democracy EXCEPT:",
+                options: ["Periodic free and fair elections", "The rule of law", "Coalition governments", "Popular participation", "Freedom of speech and associations"],
+                correct: 2,
+                reason: "Coalition governments are a feature of parliamentary systems, not true presidential democracies."
+            },
+            {
+                text: "A type of corruption that involves the illegal transfer of money and/or other resources from a country to another destination is described as:",
+                options: ["Petty corruption", "Grand corruption", "Routine corruption", "Political corruption", "Looting corruption"],
+                correct: 4,
+                reason: "According to Page 347 of the Lecturer's recommended textbook, this describes Looting corruption."
+            },
+            {
+                text: "After the policy is determined, the ______ process begins.",
+                options: ["Evaluation", "Legitimation", "Implementation", "Formulation", "Adoption"],
+                correct: 2,
+                reason: "According to Page 112 of the recommended textbook, Implementation begins after policy determination."
+            },
+            {
+                text: "Policies that make it to the systematic agenda are much more likely to find their way into legislation than those on the institutional agenda.",
+                options: ["True", "False"],
+                correct: 1,
+                reason: "According to Page 110, this statement is False. Systematic agenda is broader than institutional."
+            },
+            {
+                text: "A theory that advocates that public policy is determined by a minority who have political and economic power is called:",
+                options: ["Group theory", "Elite theory", "Corporatism theory", "Wealthy theory", "None of the above"],
+                correct: 1,
+                reason: "According to Page 108, this defines Elite theory."
+            },
+            {
+                text: "Which of the following is NOT a feature of parliamentary democracy?",
+                options: ["Periodic free and fair elections", "The rule of law", "Freedom of association", "Freedom of speech", "Separation of powers"],
+                correct: 4,
+                reason: "Parliamentary democracy fuses the executive and legislature, so Separation of powers is NOT a feature."
+            },
+            {
+                text: "Which of the following is NOT a limitation of bureaucracy?",
+                options: ["Red-tapism", "Application of rigid rules and regulations", "Lack of innovation and creativity", "Discipline", "None of the above"],
+                correct: 3,
+                reason: "According to Page 129, Discipline is a benefit/feature, not a limitation."
+            },
+            {
+                text: "Which of the following is not part of a Regional Coordinating Council in Ghana?",
+                options: ["The Regional Minister", "Chief Executives of the various assemblies in the region", "The Presiding Members of the various assemblies in the region", "Two chiefs from the Regional House of Chiefs", "Assembly Members of the various assemblies"],
+                correct: 4,
+                reason: "According to Page 195, Assembly Members are not part of the RCC."
+            },
+            {
+                text: "At which stage of the policy process are resources reviewed to ensure that the policy can be sustained?",
+                options: ["Agenda", "Formulation", "Evaluation", "Feedback", "Implementation"],
+                correct: 2,
+                reason: "According to Page 115, resources are reviewed during Evaluation."
+            },
+            {
+                text: "Which of the following is the highest political, legislating, budgeting and planning authority at the local level?",
+                options: ["The Assembly", "The Regional Coordinating Council", "Decentralization", "Chieftaincy", "None of the above"],
+                correct: 0,
+                reason: "The Assembly is the highest authority at the local level."
+            },
+            {
+                text: "Which of the following is NOT a type of authority?",
+                options: ["Charismatic", "Legal-rational", "Colonial", "Traditional", "None of the above"],
+                correct: 2,
+                reason: "Max Weber identified Charismatic, Traditional, and Legal-rational. Colonial is not one."
+            },
+            {
+                text: "Which type of policy forms the majority of all government policies globally?",
+                options: ["Distributive policies", "Redistributive policies", "Regulatory policies", "Procedural policies", "None of the above"],
+                correct: 1,
+                reason: "According to Page 107, Redistributive policies form the majority."
+            },
+            {
+                text: "Which of the following is NOT a constitutional body?",
+                options: ["The National Media Commission", "A Commission of Enquiry", "The National Commission on Civic Education", "The National Commission on Culture", "Forestry Commission"],
+                correct: 1,
+                reason: "According to Page 158, A Commission of Enquiry is not a permanent constitutional body."
+            },
+            {
+                text: "Which of the following is NOT a similarity between public and private administration?",
+                options: ["Hiring of people", "Establishment of goals", "Security of tenure", "Set up by people", "Policy implementation"],
+                correct: 2,
+                reason: "According to Page 12, Security of tenure is a difference."
+            },
+            {
+                text: "Which of the following is not a driver of high ethical standards?",
+                options: ["Society", "Openness", "Public education", "Gifts policy", "None of the above"],
+                correct: 0,
+                reason: "According to Page 319, Society is not a driver."
+            },
+            {
+                text: "Which of the following is not a cause of corruption?",
+                options: ["Poor working conditions", "Patron-client network", "Inefficient regulatory regime", "Excessive bureaucratic structures", "All of the above"],
+                correct: 2,
+                reason: "Inefficient regulatory regime is a cause, not a non-cause. (Based on context)."
+            },
+            {
+                text: "Which of the following is not a type of corruption?",
+                options: ["Executive corruption", "Petty corruption", "Routine corruption", "Grand corruption", "Procedural corruption"],
+                correct: 0,
+                reason: "Executive corruption is not a standard classification."
+            },
+            {
+                text: "Which of the following is NOT true about the policy agenda process?",
+                options: ["All issues that get to the systematic agenda progress to the institutional agenda", "Issues on the institutional agenda are seriously considered by policymakers", "Issues on the systematic agenda receive public attention", "None of the above"],
+                correct: 0,
+                reason: "According to Page 110, it is False that ALL issues progress."
+            },
+            {
+                text: "Which of the following is NOT a similarity between public and private administration?",
+                options: ["Hiring of people", "Establishment of goals", "Security of tenure", "Set up by people", "Policy implementation"],
+                correct: 2,
+                reason: "According to Page 12, Security of tenure is a difference."
+            },
+            {
+                text: "Policies that make it to the systematic agenda are much more likely to find their way into legislation than those on the institutional agenda.",
+                options: ["True", "False"],
+                correct: 1,
+                reason: "This is False (Page 110)."
+            },
+            {
+                text: "The Directive Principles of State Policy can be found in which chapter of the 1992 Republican Constitution?",
+                options: ["Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8", "Chapter 9"],
+                correct: 1,
+                reason: "They are found in Chapter 6 of the 1992 Constitution."
+            },
+            {
+                text: "The public policy process starts with a ______.",
+                options: ["Policy evaluation", "Policy implementation", "Problem identification", "Policy adoption", "Policy formulation"],
+                correct: 2,
+                reason: "According to Page 111, the process starts with Problem identification."
+            }
+        ];
+
+        // Initialize Application
+        function initApp() {
+            userAnswers = new Array(questions.length).fill(null);
+            renderLoginScreen();
+        }
+
+        // --- 1. Login Screen ---
+        function renderLoginScreen() {
+            mainContent.innerHTML = `
+                <div class="login-screen">
+                    <div class="login-box">
+                        <h2>University of Ghana</h2>
+                        <p style="color:#aaa; margin-bottom:20px;">Please log in to Sakai</p>
+                        <div class="input-group">
+                            <label>Student Name</label>
+                            <input type="text" id="login-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="input-group">
+                            <label>Student ID</label>
+                            <input type="text" id="login-id" placeholder="Enter your ID number">
+                        </div>
+                        <button class="login-btn" onclick="handleLogin()">Login</button>
+                        
+                        <!-- PREVIEW BUTTON ADDED HERE -->
+                        <button class="preview-btn" onclick="previewQuestions()">Preview Questions (Skip Login)</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- PREVIEW FUNCTION ---
+        window.previewQuestions = function() {
+            studentName = "Preview Student";
+            studentId = "12345678";
+            isSubmitted = false;
+            currentQuestionIndex = 0;
+            timeRemaining = totalTime; 
+            userAnswers = new Array(questions.length).fill(null); 
+            renderQuizInterface();
+            // Don't start the timer so you have time to read
+        }
+
+        window.handleLogin = function() {
+            const name = document.getElementById('login-name').value.trim();
+            const id = document.getElementById('login-id').value.trim();
+            if (!name || !id) {
+                alert("Please enter both Name and ID to proceed.");
+                return;
+            }
+            studentName = name;
+            studentId = id;
+            renderInstructionsScreen();
+        }
+
+        // --- 2. Instructions Screen ---
+        function renderInstructionsScreen() {
+            mainContent.innerHTML = `
+                <div class="instructions-screen">
+                    <div class="instructions-box">
+                        <h2>Assessment Instructions</h2>
+                        <p><strong>Course:</strong> UGBS 105 1 S1-2627</p>
+                        <p><strong>Creator:</strong> EDWARD SAM</p>
+                        <p><strong>Assessment Title:</strong> UGBS 105 Past Questions</p>
+                        <p><strong>Time Allowed:</strong> 1 Hour (60 Minutes)</p>
+                        <p><strong>Number of Questions:</strong> 30</p>
+                        <hr style="border-color:#444; margin:20px 0;">
+                        <p>By checking the box below, you agree to adhere to the University's examination rules and confirm your identity as <strong>${studentName}</strong> (ID: ${studentId}).</p>
+                        
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="agree-checkbox" onchange="toggleStartBtn()">
+                            <span>I agree to the terms and confirm my identity.</span>
+                        </label>
+
+                        <button class="start-btn" id="start-btn" disabled onclick="startAssessment()">Begin Assessment</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.toggleStartBtn = function() {
+            const cb = document.getElementById('agree-checkbox');
+            const btn = document.getElementById('start-btn');
+            btn.disabled = !cb.checked;
+        }
+
+        window.startAssessment = function() {
+            isSubmitted = false;
+            currentQuestionIndex = 0;
+            timeRemaining = totalTime; 
+            userAnswers = new Array(questions.length).fill(null); 
+            renderQuizInterface();
+            startTimer();
+        }
+
+        // --- 3. Quiz Interface ---
+        function renderQuizInterface() {
+            mainContent.innerHTML = `
+                <div class="question-meta" id="q-meta">Question 1 of 30</div>
+                <div class="points-info" id="q-points">1 Points. Points deducted for incorrect answer: 0.00</div>
+
+                <div class="timer-container">
+                    <div class="timer-header">Time remaining for this assessment</div>
+                    <div class="timer-bar-row">
+                        <div class="time-display" id="time-display">01:00:00</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-timer">▲ Hide Time Remaining ▲</div>
+                </div>
+
+                <div id="quiz-container"></div>
+                <div class="reset-selection" id="reset-btn" onclick="resetSelection()">Reset Selection</div>
+
+                <div class="fab" onclick="document.getElementById('main-content').scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+
+                <div class="action-bar">
+                    <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()">Previous</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next</button>
+                    <button class="btn btn-secondary" onclick="saveProgress()">Save</button>
+                    <button class="btn btn-submit hidden" id="btn-submit" onclick="showWarningScreen()">Submit</button>
+                </div>
+            `;
+            renderQuestion();
+            updateTimerDisplay();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            document.getElementById('q-meta').textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+
+            let optionsHtml = '';
+            q.options.forEach((opt, index) => {
+                const isChecked = userAnswers[currentQuestionIndex] === index ? 'checked' : '';
+                optionsHtml += `
+                    <li class="option-item">
+                        <input type="radio" name="q${currentQuestionIndex}" class="option-radio" id="opt-${index}" ${isChecked} onchange="selectOption(${index})">
+                        <label class="option-label" for="opt-${index}">${String.fromCharCode(65 + index)}. ${opt}</label>
+                    </li>
+                `;
+            });
+
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="question-text">${q.text}</div>
+                <ul class="options-list">${optionsHtml}</ul>
+            `;
+
+            // Navigation state
+            document.getElementById('btn-prev').disabled = (currentQuestionIndex === 0);
+            document.getElementById('btn-prev').style.opacity = (currentQuestionIndex === 0) ? '0.5' : '1';
+
+            if (currentQuestionIndex === questions.length - 1) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+            
+            if(isSubmitted) {
+                 document.querySelectorAll('.option-radio').forEach(el => el.disabled = true);
+            }
+        }
+
+        window.selectOption = function(index) {
+            if (isSubmitted) return;
+            userAnswers[currentQuestionIndex] = index;
+        };
+
+        window.resetSelection = function() {
+            if (isSubmitted) return;
+            userAnswers[currentQuestionIndex] = null;
+            renderQuestion();
+        };
+
+        window.nextQuestion = function() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+                document.getElementById('main-content').scrollTo({top: 0, behavior: 'smooth'});
+            }
+        };
+
+        window.prevQuestion = function() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+                document.getElementById('main-content').scrollTo({top: 0, behavior: 'smooth'});
+            }
+        };
+
+        window.saveProgress = function() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = 'Saved!';
+            setTimeout(() => { btn.textContent = originalText; }, 1500);
+        };
+
+        // --- 4. Submission Warning Screen ---
+        window.showWarningScreen = function() {
+            clearInterval(timerInterval); 
+            
+            mainContent.innerHTML = `
+                <div class="warning-screen">
+                    <div class="warning-header">Assessment Submission Warning</div>
+                    <div class="warning-box">
+                        <p>⚠️ You are about to submit this assessment for grading. Click <strong>Submit for Grading</strong> if you really want to submit for grading. Otherwise, click <strong>Previous</strong> to return to the previous screen.</p>
+                    </div>
+                    
+                    <div class="warning-info">
+                        <div class="warning-info-row">
+                            <div class="warning-info-label">Course Name</div>
+                            <div class="warning-info-value">UGBS 105 1 S1-2627</div>
+                        </div>
+                        <div class="warning-info-row">
+                            <div class="warning-info-label">Creator</div>
+                            <div class="warning-info-value">EDWARD SAM</div>
+                        </div>
+                        <div class="warning-info-row">
+                            <div class="warning-info-label">Assessment Title</div>
+                            <div class="warning-info-value">UGBS 105 Past Questions</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:15px; flex-wrap: wrap;">
+                        <button class="btn btn-submit" onclick="processSubmission()" style="flex:1;">Submit for Grading</button>
+                        <button class="btn btn-secondary" onclick="resumeQuiz()" style="flex:1;">Previous</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.resumeQuiz = function() {
+            renderQuizInterface();
+            startTimer(); 
+        };
+
+        // --- 5. Submission Receipt Screen ---
+        window.processSubmission = function() {
+            isSubmitted = true;
+            calculateScore(); 
+            generateConfirmation();
+            
+            const now = new Date();
+            const options = { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true };
+            const formattedDate = now.toLocaleDateString('en-US', options);
+
+            mainContent.innerHTML = `
+                <div class="receipt-screen">
+                    <div class="receipt-header">Assessment Submitted Successfully</div>
+                    
+                    <div class="update-banner">
+                        <div class="update-banner-text">
+                            <strong>📢 Important Update:</strong> Please follow my WhatsApp channel for further updates, results, and more past questions.
+                        </div>
+                        <div>
+                            <a href="https://whatsapp.com/channel/0029VbD4pXz0lwgtrv1PML0O" target="_blank" class="btn btn-whatsapp" style="width:100%;">Follow WhatsApp Channel</a>
+                        </div>
+                    </div>
+
+                    <table class="receipt-table">
+                        <tr>
+                            <td>Course Name</td>
+                            <td>UGBS 105 1 S1-2627</td>
+                        </tr>
+                        <tr>
+                            <td>Creator</td>
+                            <td>EDWARD SAM</td>
+                        </tr>
+                        <tr>
+                            <td>Assessment Title</td>
+                            <td>UGBS 105 Past Questions</td>
+                        </tr>
+                        <tr>
+                            <td>Number of submissions remaining</td>
+                            <td>0 out of 2</td>
+                        </tr>
+                        <tr>
+                            <td>Confirmation Number</td>
+                            <td>${confirmationNumber}</td>
+                        </tr>
+                        <tr>
+                            <td>Submitted</td>
+                            <td>${formattedDate}</td>
+                        </tr>
+                    </table>
+
+                    <p class="receipt-footer">
+                        You will receive an email receipt for this submission. You can change your email notification settings via Home -> Preferences -> Notifications. 
+                    </p>
+
+                    <div style="margin-top:20px;">
+                        <button class="btn btn-secondary" onclick="showGradebook()" style="width:100%;">Proceed to Gradebook</button>
+                    </div>
+                </div>
+            `;
+        };
+
+        function generateConfirmation() {
+            const part1 = Math.floor(Math.random() * 9000000) + 1000000;
+            const part2 = Math.floor(Math.random() * 90000) + 10000;
+            const part3 = Math.floor(Math.random() * 90000000) + 10000000;
+            const part4 = Math.floor(Math.random() * 900000000) + 100000000;
+            confirmationNumber = `${part1}-${part2}-${part3}-${part4}`;
+        }
+
+        // --- 6. Grading & Gradebook Review ---
+        function calculateScore() {
+            studentScore = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    studentScore++;
+                }
+            });
+        }
+
+        window.showGradebook = function() {
+            // Close sidebar on mobile when viewing gradebook
+            sidebar.classList.remove('open');
+
+            let reviewHtml = `
+                <div class="review-screen">
+                    <div class="review-header">Assessment Review</div>
+                    <div class="review-subheader">Here is your detailed breakdown of the quiz.</div>
+                    
+                    <div class="review-score-box">
+                        <div class="review-score-value">${studentScore} / ${questions.length}</div>
+                        <div style="color:#aaa; margin-top:5px;">Final Score</div>
+                    </div>
+            `;
+
+            questions.forEach((q, index) => {
+                const userAnswerIndex = userAnswers[index];
+                const isCorrect = userAnswerIndex === q.correct;
+                
+                const userAnswerText = userAnswerIndex !== null ? `${String.fromCharCode(65 + userAnswerIndex)}. ${q.options[userAnswerIndex]}` : "Not Answered";
+                const correctAnswerText = `${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}`;
+                
+                reviewHtml += `
+                    <div class="review-item">
+                        <div class="review-q-text">${index + 1}. ${q.text}</div>
+                        <div class="review-ans-row">
+                            <span class="review-label">Your Answer:</span>
+                            <span class="${isCorrect ? 'review-val-correct' : 'review-val-incorrect'}">${userAnswerText}</span>
+                        </div>
+                        <div class="review-ans-row">
+                            <span class="review-label">Correct Answer:</span>
+                            <span class="review-val-correct">${correctAnswerText}</span>
+                        </div>
+                        <div class="review-reason">
+                            <strong>Reason/Reference:</strong> ${q.reason}
+                        </div>
+                    </div>
+                `;
+            });
+
+            reviewHtml += `
+                <div style="margin-top: 30px; margin-bottom: 50px; display: flex; flex-direction: column; gap: 15px;">
+                    <a href="https://whatsapp.com/channel/0029VbD4pXz0lwgtrv1PML0O" target="_blank" class="btn btn-whatsapp" style="width:100%;">Follow WhatsApp Channel for Updates</a>
+                    <button class="btn btn-primary" onclick="startAssessment()" style="width:100%;">Start Quiz Again</button>
+                </div>
+            </div>`;
+            
+            mainContent.innerHTML = reviewHtml;
+            mainContent.scrollTo(0, 0);
+        };
+
+        document.getElementById('nav-gradebook').addEventListener('click', () => {
+            if (isSubmitted) {
+                showGradebook();
+            } else {
+                alert("You have not submitted the quiz yet. The gradebook is only available after submission.");
+            }
+        });
+
+        // --- Timer Logic ---
+        function startTimer() {
+            timerInterval = setInterval(updateTimerDisplay, 1000);
+        }
+
+        function updateTimerDisplay() {
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! The assessment will be submitted automatically.");
+                processSubmission();
+                return;
+            }
+
+            const display = document.getElementById('time-display');
+            const fill = document.getElementById('progress-fill');
+            
+            if(!display || !fill) {
+                clearInterval(timerInterval);
+                return;
+            }
+
+            const hours = Math.floor(timeRemaining / 3600);
+            const minutes = Math.floor((timeRemaining % 3600) / 60);
+            const seconds = timeRemaining % 60;
+
+            display.textContent = 
+                String(hours).padStart(2, '0') + ':' + 
+                String(minutes).padStart(2, '0') + ':' + 
+                String(seconds).padStart(2, '0');
+
+            const percentage = (timeRemaining / totalTime) * 100;
+            fill.style.width = percentage + "%";
+
+            timeRemaining--;
+        }
+
+        // --- Start App ---
+        initApp();
+
+    </script>
+</body>
+</html>
